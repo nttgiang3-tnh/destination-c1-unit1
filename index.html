@@ -79,6 +79,39 @@ main{max-width:1280px}
  .qr-row svg{width:170px;height:170px}
 }
 body.student button.check,body.student .score,body.student .explain,body.student #report{display:none!important}
+
+/* ===== PowerPoint-size theory + book-style practice (31/12/2026) ===== */
+main{max-width:1400px}
+#theory h2,#tasks>h2{font-size:clamp(2.6rem,4.5vw,3.6rem)}
+.book-tab{font-size:clamp(2.2rem,4vw,3.2rem);padding:14px 44px 16px 28px}
+.book-table{font-size:clamp(1.95rem,3.1vw,2.65rem);line-height:1.5}
+.book-row{padding:10px 0}
+.markers-box,.watchout{font-size:clamp(1.8rem,2.8vw,2.4rem);line-height:1.5}
+.quick{font-size:clamp(1.9rem,3vw,2.55rem);line-height:1.5;padding:28px 34px}
+.quick h3{font-size:1.35em}
+.quick .item{margin:26px 0;padding-bottom:18px;border-bottom:2px dashed #e8d48a}
+.quick .opt{font-size:.92em;padding:14px 26px;margin:6px}
+.qc-check{font:inherit;font-size:.8em;font-weight:800;background:#0b7a2a;color:#fff;border:0;border-radius:999px;padding:12px 30px;cursor:pointer;margin-top:12px}
+.qc-check:disabled{background:#9db8a4;cursor:default}
+#tasks .card{font-size:clamp(1.85rem,2.9vw,2.5rem);line-height:1.55;background:#fff}
+#tasks .card h2{font-size:1.25em;color:#0b7a2a}
+#tasks .card h2::first-letter{color:#19a24b}
+#tasks .ins{font-weight:600}
+#tasks .item{margin:22px 0}
+#tasks .opts{display:inline}
+#tasks .opt{font-size:.95em;font-weight:700;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;padding:2px 8px;margin:0 2px;color:#17301b}
+#tasks .opt.sel{background:#d9f2df;border-bottom:3px solid #0b7a2a}
+#tasks .opt.ok{background:#1e9e4a!important;color:#fff;border-radius:8px}
+#tasks .opt.bad{background:#d64545!important;color:#fff;border-radius:8px}
+#tasks input[type=text]{font-size:.95em;min-height:58px}
+#tasks .explain{font-size:.82em}
+#homework .card{font-size:clamp(1rem,2.6vw,1.16rem)}
+#homework .opt{font-size:1em}
+@media(max-width:760px){
+ .book-table{font-size:1.35rem}.quick{font-size:1.3rem;padding:18px}
+ #tasks .card{font-size:1.3rem}.book-tab{font-size:1.8rem}
+ .markers-box,.watchout{font-size:1.25rem}
+}
 </style></head><body>
 <header><div class="unit">Unit 1 · Grammar · Preview</div><h1>Present time</h1>
 <p>Destination C1 &amp; C2 — bản thích ứng tương đương theo đúng thứ tự, dạng bài và số câu của sách (trang 6–11): lý thuyết trình bày giống sách (chia từng phần, mỗi phần 5 câu Quick Check), Tasks A–J có mã QR + nút Check từng bài, Flashcards, rồi Homework 30 câu ứng dụng format tuyển sinh lớp 10 chuyên Anh. Instructions in English; theory and explanations in Vietnamese.</p>
@@ -87,7 +120,7 @@ body.student button.check,body.student .score,body.student .explain,body.student
 <button class="listen" onclick="speak('The present continuous describes actions happening now.','M')">🔊 Male voice</button></div></header>
 <nav><a href="#theory">Theory + Quick Check</a><a href="#tasks">Practice A–J · QR</a><a href="#flashcards">Flashcards</a><a href="#homework">Homework</a><a href="#report">Report card</a></nav>
 <main>
-<section id="theory"><h2>Grammar theory — Lý thuyết giống sách</h2><p class="ins" style="font-size:clamp(1.2rem,2vw,1.5rem)">Đọc từng phần như trong sách: cột trái là cách dùng, cột phải là ví dụ (động từ chính in đậm). Hết mỗi phần làm 5 câu Quick Check rồi bấm Check.</p><div id="theoryGrid"></div></section>
+<section id="theory"><h2>Grammar theory — Lý thuyết giống sách</h2><p class="ins" style="font-size:clamp(1.2rem,2vw,1.5rem)">Đọc từng phần như trong sách: cột trái là cách dùng, cột phải là ví dụ (động từ chính in đậm). Hết mỗi phần làm 5 câu Quick Check, bấm Check từng câu.</p><div id="theoryGrid"></div></section>
 <section id="tasks"><h2>Practice — Tasks A–J</h2><p class="ins" style="font-size:clamp(1.2rem,2vw,1.5rem)">Mỗi bài có mã QR riêng: học sinh quét QR làm trên điện thoại (không hiện đáp án trước); trên LCD hiện đủ câu hỏi, giáo viên bấm Check answers để hiện đáp án.</p><div id="taskWrap"></div></section>
 <section id="flashcards" class="card"><h2>Flashcards — 10 key ideas</h2><p class="ins">Read the clue, guess the idea, then tap the card to flip it.</p><div class="flash-grid" id="flashGrid"></div></section>
 <section id="homework"><h2>HOMEWORK — 30 questions</h2><p>Ứng dụng present time theo format tuyển sinh lớp 10 chuyên Anh 2026: Pronunciation 4 · Ordering 3 · Grammar 8 · Use of English 5 · Reading 5 · Writing transformation 5. Check từng phần; điểm khóa sau khi Check.</p><div id="hwWrap"></div></section>
@@ -135,34 +168,37 @@ function renderTheory(){
   ${part.markers?`<div class="markers-box"><b>Words and phrases often used with the ${esc(part.title.toLowerCase())}</b><i>${esc(part.markers)}</i></div>`:''}
   <div class="quick" id="quick-${part.id}">
    <h3>Quick Check — ${esc(part.title)} (5 questions)</h3>
-   <p class="ins">Choose the correct answer, then press Check.</p>
+   <p class="ins">Choose the correct answer, then press Check for each question. (Chọn đáp án rồi bấm Check từng câu.)</p>
    ${part.qc.map((q,i)=>`<div class="item"><p><b>${i+1}.</b> ${esc(q[0])}</p>
      <div class="opts">${q[1].map((o,j)=>`<button class="opt" id="qc-${part.id}-${i}-o${j}" onclick="chooseQC('${part.id}',${i},${j})">${'ABC'[j]}. ${esc(o)}</button>`).join('')}</div>
-     <div class="explain" id="qcex-${part.id}-${i}"></div></div>`).join('')}
-   <button class="check" id="qcbtn-${part.id}" onclick="checkQC('${part.id}')">Check Quick Check</button>
+     <div class="explain" id="qcex-${part.id}-${i}"></div>
+     <button class="qc-check" id="qcbtn-${part.id}-${i}" onclick="checkQCQ('${part.id}',${i})">Check câu ${i+1}</button></div>`).join('')}
    <span class="score" id="qcscore-${part.id}"></span>
   </div>
  </article>`).join('');
 }
+const qcDone={};
 function chooseQC(pid,i,j){
- if(qcScores[pid])return;
+ if(qcDone[pid+'-'+i])return;
  const part=THEORY_PARTS.find(x=>x.id===pid);
  part.qc[i][1].forEach((o,k)=>document.getElementById(`qc-${pid}-${i}-o${k}`).classList.toggle('sel',k===j));
 }
-function checkQC(pid){
- if(qcScores[pid])return;
- const part=THEORY_PARTS.find(x=>x.id===pid);let got=0;
- part.qc.forEach((q,i)=>{
-  const sel=q[1].map((o,j)=>document.getElementById(`qc-${pid}-${i}-o${j}`).classList.contains('sel')?j:-1).filter(j=>j>=0);
-  if(sel.length===1&&sel[0]===q[2])got++;
-  q[1].forEach((o,j)=>{const b=document.getElementById(`qc-${pid}-${i}-o${j}`);b.disabled=true;
-   if(j===q[2])b.classList.add('ok');else if(sel.includes(j))b.classList.add('bad')});
-  const ex=document.getElementById(`qcex-${pid}-${i}`);
-  ex.innerHTML=`<p><b>Answer: ${'ABC'[q[2]]}. ${esc(q[1][q[2]])}</b></p><p>${esc(q[3])}</p>`;ex.style.display='block';
- });
- qcScores[pid]={got,total:5};
- document.getElementById('qcscore-'+pid).textContent=`Score: ${got} / 5 (locked)`;
- document.getElementById('qcbtn-'+pid).disabled=true;
+function checkQCQ(pid,i){
+ if(qcDone[pid+'-'+i])return;
+ const part=THEORY_PARTS.find(x=>x.id===pid);const q=part.qc[i];
+ const sel=q[1].map((o,j)=>document.getElementById(`qc-${pid}-${i}-o${j}`).classList.contains('sel')?j:-1).filter(j=>j>=0);
+ if(sel.length!==1){alert('Hãy chọn một đáp án trước khi Check câu này.');return;}
+ qcDone[pid+'-'+i]=true;
+ const ok=sel[0]===q[2];
+ q[1].forEach((o,j)=>{const b=document.getElementById(`qc-${pid}-${i}-o${j}`);b.disabled=true;
+  if(j===q[2])b.classList.add('ok');else if(sel.includes(j))b.classList.add('bad')});
+ const ex=document.getElementById(`qcex-${pid}-${i}`);
+ ex.innerHTML=`<p>${ok?'✅ <b>Correct!</b>':'❌'} <b>Answer: ${'ABC'[q[2]]}. ${esc(q[1][q[2]])}</b></p><p>${esc(q[3])}</p>`;ex.style.display='block';
+ const btn=document.getElementById(`qcbtn-${pid}-${i}`);btn.disabled=true;btn.textContent='🔒 Đã Check câu '+(i+1);
+ const done=part.qc.filter((_,k)=>qcDone[pid+'-'+k]).length;
+ const got=part.qc.reduce((sum,qq,k)=>sum+((qcDone[pid+'-'+k]&&document.getElementById(`qc-${pid}-${k}-o${qq[2]}`).classList.contains('sel'))?1:0),0);
+ qcScores[pid]={got,total:done};
+ document.getElementById('qcscore-'+pid).textContent=`Score: ${got} / ${done} đã Check`+(done===5?' (locked)':'');
  renderReport();
 }
 renderTheory();

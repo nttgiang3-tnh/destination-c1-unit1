@@ -176,7 +176,7 @@ function renderTheory(){
    ${part.qc.map((q,i)=>`<div class="item"><p><b>${i+1}.</b> ${esc(q[0])}</p>
      <div class="opts">${q[1].map((o,j)=>`<button class="opt" id="qc-${part.id}-${i}-o${j}" onclick="chooseQC('${part.id}',${i},${j})">${'ABC'[j]}. ${esc(o)}</button>`).join('')}</div>
      <div class="explain" id="qcex-${part.id}-${i}"></div>
-     <button class="qc-check" id="qcbtn-${part.id}-${i}" onclick="checkQCQ('${part.id}',${i})">Check câu ${i+1}</button></div>`).join('')}
+     <button class="qc-check" id="qcbtn-${part.id}-${i}" onclick="checkQCQ('${part.id}',${i})">Check</button></div>`).join('')}
    <span class="score" id="qcscore-${part.id}"></span>
   </div>
  </article>`).join('');
@@ -198,7 +198,7 @@ function checkQCQ(pid,i){
   if(j===q[2])b.classList.add('ok');else if(sel.includes(j))b.classList.add('bad')});
  const ex=document.getElementById(`qcex-${pid}-${i}`);
  ex.innerHTML=`<p>${ok?'✅ <b>Correct!</b>':'❌'} <b>Answer: ${'ABC'[q[2]]}. ${esc(q[1][q[2]])}</b></p><p>${esc(q[3])}</p>`;ex.style.display='block';
- const btn=document.getElementById(`qcbtn-${pid}-${i}`);btn.disabled=true;btn.textContent='🔒 Đã Check câu '+(i+1);
+ const btn=document.getElementById(`qcbtn-${pid}-${i}`);btn.disabled=true;btn.textContent='🔒 Đã Check';
  const done=part.qc.filter((_,k)=>qcDone[pid+'-'+k]).length;
  const got=part.qc.reduce((sum,qq,k)=>sum+((qcDone[pid+'-'+k]&&document.getElementById(`qc-${pid}-${k}-o${qq[2]}`).classList.contains('sel'))?1:0),0);
  qcScores[pid]={got,total:done};
